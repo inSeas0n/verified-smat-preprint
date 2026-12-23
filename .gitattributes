@@ -1,0 +1,12 @@
+* text=auto eol=lf
+*.tex text eol=lf
+*.sty text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.cff text eol=lf
+*.txt text eol=lf
+.zenodo.json text eol=lf
+codemeta.json text eol=lf
+receipts/*.json binary
+*.pdf binary
+*.zip binary

@@ -1,0 +1,304 @@
+{
+  "cpu_lane_gpu_bytes": 0,
+  "created_utc": "2026-12-23T03:41:30Z",
+  "dual_tcb": {
+    "project_owned_total_loc": 1321,
+    "proof_lean_loc": 303,
+    "safe_host_loc": 1011,
+    "tier1_loc": 7,
+    "tier1_pct_project_owned": 0.5299
+  },
+  "immutability_pins": {
+    "counterexample_engine_manifest_sha256": "e29bbe4d10a436987fd755bde8cd9321cc016e8408c03d6356a11c61cfb805d6",
+    "counterexample_engine_seeds_sha256": "1a81030151aa2429160eacde16e5c5f2297a7c0216919ce8f0291dc7c90234ad",
+    "immutability_verified": true
+  },
+  "lean": {
+    "audited_public_theorems": 22,
+    "dred_pure_init_certs_passed": 3,
+    "forbidden_axiom_count": 0,
+    "neg_controls_rejected": 6,
+    "neg_controls_total": 6,
+    "propext_only_theorems": 9,
+    "toolchain": "leanprover/lean4:v4.37.0",
+    "zero_axiom_theorems": 13
+  },
+  "ok": true,
+  "ollama_status": "ollama_zero_vram_ok",
+  "ollama_vram_bytes": 0,
+  "oracles": {
+    "dred_z3_suite_passed": 15,
+    "ext01_oracle_checks": 18,
+    "mat02_oracle_checks": 18,
+    "oracle_checks_passed": 75,
+    "oracle_checks_total": 75,
+    "qit03_oracle_checks": 18,
+    "rail_b_z3_laws_passed": 3
+  },
+  "rc_board": {
+    "active_claims_after_release": 0,
+    "board_id": "railb-q50g-w38",
+    "gc_expired_count": 0,
+    "preserved_findings": 3,
+    "seam_contract_note_id": "n_0001_f317f97c",
+    "stale_claim_reads": 0
+  },
+  "schema_version": "rail-b-q50g-smat-receipt-v1",
+  "slots": {
+    "b1_ext01": {
+      "finding_note_id": "n_0005_10739b99",
+      "k43_cliques_rejected": 2,
+      "lean_negs": [
+        {
+          "axiom_audit": {},
+          "expect_pass": false,
+          "file": "slots/b1_ext01/neg_ext01_turan_breach.lean",
+          "forbidden_axioms": [],
+          "loc": 2,
+          "ok": true,
+          "rc": 1,
+          "sha256": "c1e9a083d2b4d38745259fbc56a166defe44dbf1771fd07b83ac06c8be0e942a",
+          "stderr_tail": ""
+        },
+        {
+          "axiom_audit": {},
+          "expect_pass": false,
+          "file": "slots/b1_ext01/neg_ext01_k43_clique.lean",
+          "forbidden_axioms": [],
+          "loc": 5,
+          "ok": true,
+          "rc": 1,
+          "sha256": "eb43825ca078c61951c41ba7325c8cf7afacd3bbaaaba7480808a8cd16322192",
+          "stderr_tail": ""
+        }
+      ],
+      "lean_pos": {
+        "axiom_audit": {
+          "RailB.EXT01.ext01_asymmetric_strict_margin": [],
+          "RailB.EXT01.ext01_q50g_margin_positive": [],
+          "RailB.EXT01.ext01_turan_base_density_exact": [],
+          "RailB.EXT01.ext01_turan_grid_upper_bound": [],
+          "RailB.EXT01.ext01_turan_k43_free": [],
+          "RailB.EXT01.ext01_turan_symmetric": []
+        },
+        "expect_pass": true,
+        "file": "slots/b1_ext01/Ext01Cert.lean",
+        "forbidden_axioms": [],
+        "loc": 60,
+        "ok": true,
+        "rc": 0,
+        "sha256": "b28ad8a84bc87f08ef1e1757f0b5ce3b131fa62cfee9990e1f347b2f077283a3",
+        "stderr_tail": ""
+      },
+      "oracle_checks_passed": 18,
+      "oracle_checks_total": 18,
+      "slot_id": "b1_ext01",
+      "target_id": "EXT-01",
+      "turan_3partite_margin_lo": 0.0
+    },
+    "b1_mat02": {
+      "finding_note_id": "n_0003_5d7a85e4",
+      "lean_negs": [
+        {
+          "axiom_audit": {},
+          "expect_pass": false,
+          "file": "slots/b1_mat02/neg_mat02_perm_mirage.lean",
+          "forbidden_axioms": [],
+          "loc": 3,
+          "ok": true,
+          "rc": 1,
+          "sha256": "31e2510330f03d405c1b9d10a9dcee149aee967cd07c9fe1b2c7bb9d2a25ccf4",
+          "stderr_tail": ""
+        },
+        {
+          "axiom_audit": {},
+          "expect_pass": false,
+          "file": "slots/b1_mat02/neg_mat02_false_margin.lean",
+          "forbidden_axioms": [],
+          "loc": 2,
+          "ok": true,
+          "rc": 1,
+          "sha256": "141177eb6fb9ee563f2a86b494a35be6964df0a4f642ce3167bdab6863f967d0",
+          "stderr_tail": ""
+        }
+      ],
+      "lean_pos": {
+        "axiom_audit": {
+          "RailB.MAT02.mat02_cayley_gram_eq": [
+            "propext"
+          ],
+          "RailB.MAT02.mat02_farkas_margin_nonneg": [],
+          "RailB.MAT02.mat02_hadamard_irreducible": [
+            "propext"
+          ],
+          "RailB.MAT02.mat02_hadamard_nonperm_separation": [
+            "propext"
+          ],
+          "RailB.MAT02.mat02_hadamard_orthogonal": [
+            "propext"
+          ],
+          "RailB.MAT02.mat02_k4_skew": [
+            "propext"
+          ]
+        },
+        "expect_pass": true,
+        "file": "slots/b1_mat02/Mat02Cert.lean",
+        "forbidden_axioms": [],
+        "loc": 66,
+        "ok": true,
+        "rc": 0,
+        "sha256": "da5776cf2dbe88557da5bca35970d6a456f1483e6d20a20f072ea007669d4af3",
+        "stderr_tail": ""
+      },
+      "min_nonperm_exact_margin_lo": 1.4978407536,
+      "mirages_caught": 2,
+      "oracle_checks_passed": 18,
+      "oracle_checks_total": 18,
+      "slot_id": "b1_mat02",
+      "target_id": "MAT-02"
+    },
+    "b1_qit03": {
+      "finding_note_id": "n_0007_867c0807",
+      "lean_negs": [
+        {
+          "axiom_audit": {},
+          "expect_pass": false,
+          "file": "slots/b1_qit03/neg_qit03_one_copy_neg.lean",
+          "forbidden_axioms": [],
+          "loc": 3,
+          "ok": true,
+          "rc": 1,
+          "sha256": "058a3c010ba8abbe5097af0222eb57993cdeacd9c59b77362290664cdb05f3d0",
+          "stderr_tail": ""
+        },
+        {
+          "axiom_audit": {},
+          "expect_pass": false,
+          "file": "slots/b1_qit03/neg_qit03_ppt_violation.lean",
+          "forbidden_axioms": [],
+          "loc": 2,
+          "ok": true,
+          "rc": 1,
+          "sha256": "55044ad9102509cc9ff171743b47d56e96a14b6fc92854ed7b61706931b4abde",
+          "stderr_tail": ""
+        }
+      ],
+      "lean_pos": {
+        "axiom_audit": {
+          "RailB.QIT03.int_pow_pos": [
+            "propext"
+          ],
+          "RailB.QIT03.qit03_graveyard_k5_alpha_m499_exact": [],
+          "RailB.QIT03.qit03_k4_alpha_m495_exact": [],
+          "RailB.QIT03.qit03_one_copy_floor_strict_pos": [
+            "propext"
+          ],
+          "RailB.QIT03.qit03_ppt_boundary_zero": [
+            "propext"
+          ],
+          "RailB.QIT03.qit03_q50g_margin_positive": []
+        },
+        "expect_pass": true,
+        "file": "slots/b1_qit03/Qit03Cert.lean",
+        "forbidden_axioms": [],
+        "loc": 60,
+        "ok": true,
+        "rc": 0,
+        "sha256": "e01c35b6b812b5a68d4d559ca4a74cbe5af8b1af913ac3a5fd74bfe5e0bab1f2",
+        "stderr_tail": ""
+      },
+      "min_exact_margin_lo": 0.000150989,
+      "one_copy_mirage_checks_passed": 2,
+      "oracle_checks_passed": 18,
+      "oracle_checks_total": 18,
+      "slot_id": "b1_qit03",
+      "target_id": "QIT-03"
+    },
+    "b2_dred_egglog": {
+      "dred_proof_cli_certs": [
+        {
+          "axiom_audit": {
+            "RailB.DredMat02.cayley_gram_congruence": []
+          },
+          "dag_hash": "da6192fc5bdd33febc2fe9ba6807043cb9f6532db9cdb2c7601a12614c386539",
+          "expect_pass": true,
+          "file": "slots/b2_dred_egglog/DredMat02Congruence.lean",
+          "forbidden_axioms": [],
+          "loc": 32,
+          "ok": true,
+          "rc": 0,
+          "sha256": "1577813ea27b10879cbbae0f30d84d95d7126343ae0b270efaad4fa5dc331a08",
+          "stderr_tail": ""
+        },
+        {
+          "axiom_audit": {
+            "RailB.DredExt01.turan_palette_perm_congruence": []
+          },
+          "dag_hash": "4fc75d3fb92e8c4439c6598ab446ed83a099b999b8593c64a3b23321b5dab5bc",
+          "expect_pass": true,
+          "file": "slots/b2_dred_egglog/DredExt01Congruence.lean",
+          "forbidden_axioms": [],
+          "loc": 36,
+          "ok": true,
+          "rc": 0,
+          "sha256": "22d344fd074f343828e52265793e6c4062fa009d4cc2a6d752f311baaa4216fe",
+          "stderr_tail": ""
+        },
+        {
+          "axiom_audit": {
+            "RailB.DredQit03.werner_swap_congruence": []
+          },
+          "dag_hash": "41d13b4a7e96345c7b0d7c2456871405fe89200a7b425010d098f95ec9be55b2",
+          "expect_pass": true,
+          "file": "slots/b2_dred_egglog/DredQit03Congruence.lean",
+          "forbidden_axioms": [],
+          "loc": 32,
+          "ok": true,
+          "rc": 0,
+          "sha256": "b3b25b42af7108e6d862b75eb1a9b218580d8164a3537b894a1bd64ac116485c",
+          "stderr_tail": ""
+        }
+      ],
+      "dred_z3_checks_passed": 15,
+      "dred_z3_checks_total": 15,
+      "dred_z3_suite_ok": true,
+      "rail_b_z3_passed": 3,
+      "rail_b_z3_slot_laws": [
+        {
+          "law": "R1_disjoint_slots_0B_gpu",
+          "sat_witness": true,
+          "unsat_sound": true
+        },
+        {
+          "law": "R2_qit03_one_copy_positivity",
+          "sat_witness": true,
+          "unsat_sound": true
+        },
+        {
+          "law": "R3_mat02_perm_mirage_exclusion",
+          "sat_witness": true,
+          "unsat_sound": true
+        }
+      ]
+    },
+    "spec": {
+      "axiom_audit": {
+        "RailB.Spec.spec_pos_implies_nonneg": [
+          "propext"
+        ]
+      },
+      "expect_pass": true,
+      "file": "Spec/RailBSpec.lean",
+      "forbidden_axioms": [],
+      "loc": 7,
+      "ok": true,
+      "rc": 0,
+      "sha256": "4d4f7bc60b19a8c56863f176a4921b788d8a82507db1e4b9fa90a48f7838e4bd",
+      "stderr_tail": ""
+    }
+  },
+  "topology": "1 -> 3 -> 1 CPU-only SMAT (MAT-02 / EXT-01 / QIT-03 + dred-egglog PureInit437)",
+  "verdict": "PASS_ALL_VERIFIED",
+  "wall_time_sec": 9.49,
+  "workstation_profile": "win11-ryzen7-9800x3d-rtx4070tisuper"
+}

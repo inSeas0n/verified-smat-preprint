@@ -1,0 +1,341 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[nature]{jdendres-report}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.78}
+
+\jdCategory{INDEPENDENT TECHNICAL REPORT $\cdot$ MULTI-AGENT VERIFICATION}
+\jdVersion{v1.0.0}
+\jdDate{December 23, 2026}
+\jdVerify{6/6 SHA-256 Receipts $\cdot$ 5/5 Palomar}
+\jdLicense{CC-BY-4.0 / MIT / CC0-1.0}
+\jdMetric{103 Lean Thms $\cdot$ 166/166 C11 $\cdot$ 0 Axioms}
+\jdRunningTitle{Verified-SMAT: Bounded Self-Managing Agent Teams}
+\jdTitle{Bounded Self-Managing Agent Teams with Centralized Machine-Checked Verification}
+\jdRepo{https://jordanendres.com}{jordanendres.com}
+\jdDoi{}{}
+\jdWeb{https://jordanendres.com}{jordanendres.com}
+\jdSummary{Multi-agent large language model (LLM) workflows routinely degrade under rigid static topologies or collapse into runaway coordination overhead, stale-claim conflicts, and unverified self-merging when peers dynamically spawn work. This technical report presents and evaluates \textbf{Verified-SMAT}, a single-workstation architecture embodying a strict separation of concerns: \emph{flat and dynamic on organizing} (bounded $1 \to k \to 1$ peer recruiting over a mutable, lock-safe external claim board \texttt{rc board} that preserves byte-0 KV cache prefixes alongside sub-3\,ms pure-Go hook guardrails), paired with \emph{centralized, blind, and fail-closed verification} (a single blind \texttt{@verifier} enforcing Pure-\texttt{Init} Lean~4.37.0 proofs at $\subseteq \{\texttt{propext}\}$, $5/5$ independent Palomar kernel replay, isolated \texttt{TempDir} CVE-reintroduction witnesses, and Z3 invariants). All quantitative claims are restricted strictly to within-workstation paired controls on one identical machine (AMD Ryzen~7~9800X3D + NVIDIA GeForce RTX~4070~Ti~SUPER, enforcing $0\,\text{B}$ GPU across every CPU organizing and verification lane). Paired against single-tab \texttt{CodeCert} Tier-2 controls (\texttt{\#70 CurlCodeCert}: 109 theorems, 144 C11 vectors, 3{,}755.0\,s; \texttt{\#71 LlamaCppCodeCert}: 89 axiom pins, 144 C++20 vectors, 6{,}626.0\,s), live \texttt{\#72 OpenSSLCodeCert} $1 \to 3 \to 1$ SMAT completes 103 audited Lean theorems (0 forbidden axioms), 166/166 C11 ASan+UBSan vectors ($r=1.0$), and 12/12 CVE-reintroduction catches in 3{,}550.0\,s (4{,}099{,}884 tokens, 21 live Go claim-conflict blocks); a $0\,\text{B}$ GPU Rail-B SMAT sprint certifies 22 theorems and 75/75 exact/Z3 checks in 9.49\,s; and a health-gated local Qwen~35B/9B single-shot needle-test passes $20/20$ tasks per model with $0$ transport errors, $0.0$ over-recruit rate, and $1.0$ retire compliance in 50.696\,s. Literature references to Zhang et al.\ (\texttt{arXiv:2612.34628}) serve strictly as architectural context in a non-comparable hardware, model, and task regime; cross-hardware superiority claims are strictly prohibited and mechanically rejected by \texttt{verify\_preprint\_receipts.py}.}
+
+\begin{document}
+\jdMakeTitle
+
+\begin{figure*}[t]
+  \centering
+  \begin{tikzpicture}[
+    font=\sffamily,
+    >=stealth,
+    box/.style={draw=GRBorder, fill=GRMist, rounded corners=2.2pt, line width=0.5pt, inner sep=4.5pt, align=center},
+    org/.style={box, fill=AGBlueSoft!70!white, draw=AGBlue!75!black},
+    guard/.style={box, fill=AGGoldSoft!85!white, draw=AGGold!80!black},
+    ver/.style={box, fill=AGGreenSoft!75!white, draw=AGGreen!75!black},
+    bar/.style={line width=0pt}
+  ]
+    % --- Panel a: Verified-SMAT Dual-Plane Architecture (left 106mm) ---
+    \node[anchor=north west, font=\sffamily\fontsize{8.5}{9.5}\selectfont\bfseries, text=GRInk] at (0, 5.42) {a};
+    \node[anchor=north west, font=\sffamily\fontsize{7.8}{9.5}\selectfont\bfseries, text=GRInk] at (0.42, 5.42) {Verified-SMAT Dual-Plane Architecture (0\,B GPU CPU Lanes)};
+
+    % Organizing plane frame
+    \draw[draw=AGBlue!60!white, fill=GRMist!60!white, rounded corners=3pt, line width=0.55pt] (0.0, 2.30) rectangle (10.35, 5.02);
+    \node[anchor=north west, font=\sffamily\fontsize{6.9}{8.5}\selectfont\bfseries, text=AGBlueInk] at (0.18, 4.94) {ORGANIZING PLANE $\cdot$ FLAT \& DYNAMIC ($1 \to k \to 1$)};
+
+    \node[org, text width=2.05cm, font=\sffamily\fontsize{6.9}{8.4}\selectfont] (seam) at (1.30, 3.44) {\textbf{Stage 1 Seam}\\($N=1$)\\Contracts \&\\Disjoint Slots};
+    \node[org, text width=2.25cm, font=\sffamily\fontsize{6.9}{8.4}\selectfont] (board) at (4.45, 3.92) {\textbf{\texttt{rc board} CLI}\\Lock-Safe JSON\\(\texttt{O\_CREAT|O\_EXCL})};
+    \node[guard, text width=2.25cm, font=\sffamily\fontsize{6.7}{8.2}\selectfont] (hooks) at (4.45, 2.82) {\textbf{\texttt{agy-hooks.exe}}\\Go $<3$\,ms Guards:\\Fork / Cap / Claim};
+    \node[org, text width=2.45cm, font=\sffamily\fontsize{6.9}{8.4}\selectfont] (peers) at (8.45, 3.44) {\textbf{Stage 2 Fresh Peers}\\($k \le 3$ Heavy CPU)\\Private KV Prefix\\Auto-Release Lease};
+
+    \draw[->, line width=0.65pt, color=AGBlueInk] (seam.east) -- ++(0.32,0) |- (board.west);
+    \draw[->, line width=0.65pt, color=AGGoldInk] (seam.east) -- ++(0.32,0) |- (hooks.west);
+    \draw[<->, line width=0.65pt, color=AGBlueInk] (board.east) -- ++(0.45,0) |- (peers.west);
+    \draw[->, line width=0.65pt, color=AGGoldInk] (hooks.east) -- ++(0.45,0) |- ([yshift=-3.5pt]peers.west);
+
+    % Verification plane frame
+    \draw[draw=AGGreen!65!black, fill=AGGreenSoft!30!white, rounded corners=3pt, line width=0.55pt] (0.0, 0.0) rectangle (10.35, 2.04);
+    \node[anchor=north west, font=\sffamily\fontsize{6.9}{8.5}\selectfont\bfseries, text=AGGreenInk] at (0.18, 1.96) {VERIFICATION PLANE $\cdot$ CENTRALIZED, BLIND \& FAIL-CLOSED ($N=1$)};
+
+    \node[ver, text width=2.15cm, font=\sffamily\fontsize{6.8}{8.3}\selectfont] (lean) at (1.35, 0.90) {\textbf{Pure-\texttt{Init} Lean}\\v4.37.0 $\subseteq\{\texttt{propext}\}$\\5/5 Palomar Kernels};
+    \node[ver, text width=2.35cm, font=\sffamily\fontsize{6.8}{8.3}\selectfont] (cve) at (4.55, 0.90) {\textbf{Runtime Oracles}\\ASan+UBSan Parity\\TempDir CVE-Reintro};
+    \node[ver, text width=2.45cm, font=\sffamily\fontsize{6.8}{8.3}\selectfont] (gate) at (8.45, 0.90) {\textbf{Blind \texttt{@verifier}}\\SHA-256 Receipts\\Linter (\texttt{HN11/12/16})};
+
+    \draw[->, line width=0.75pt, color=GRInk] (peers.south) -- (gate.north);
+    \draw[<->, line width=0.65pt, color=AGGreenInk] (lean.east) -- (cve.west);
+    \draw[<->, line width=0.65pt, color=AGGreenInk] (cve.east) -- (gate.west);
+
+    % --- Panel b: Within-Workstation Paired-Control Wall-Time & Verified Artifact Scale (right 72mm) ---
+    \node[anchor=north west, font=\sffamily\fontsize{8.5}{9.5}\selectfont\bfseries, text=GRInk] at (10.82, 5.42) {b};
+    \node[anchor=north west, font=\sffamily\fontsize{7.8}{9.5}\selectfont\bfseries, text=GRInk] at (11.24, 5.42) {Paired Controls (Same Ryzen~7~9800X3D)};
+
+    % Axes box for wall-time bars
+    \draw[draw=GRBorder, fill=white, rounded corners=2.2pt, line width=0.5pt] (10.85, 0.0) rectangle (18.10, 5.02);
+
+    \node[anchor=north west, font=\sffamily\fontsize{6.8}{8.4}\selectfont\bfseries, text=GRSlate] at (11.05, 4.86) {Campaign Wall-Clock Duration (seconds; lower = shorter)};
+
+    % Gridlines (x=13.55 is 0s, x=17.45 is 7000s -> scale = 3.90 / 7000 = 0.0005571 cm/s)
+    \foreach \val/\lbl in {0/0, 2000/2k, 4000/4k, 6000/6k} {
+      \pgfmathsetmacro{\xpos}{13.55 + \val*0.0005571}
+      \draw[draw=GRBorder, line width=0.35pt, densely dashed] (\xpos, 2.38) -- (\xpos, 4.30);
+      \node[anchor=north, font=\sffamily\fontsize{6.2}{7.5}\selectfont, text=GRMuted] at (\xpos, 2.36) {\lbl};
+    }
+
+    % Bars: Curl70 (3755s), Llama71 (6626s), OpenSSL72 SMAT (3550s), Rail-B Q50G (9.49s)
+    % y positions: 3.96, 3.50, 3.04, 2.58
+    \node[anchor=east, font=\sffamily\fontsize{6.8}{8.2}\selectfont, text=GRBody] at (13.48, 4.04) {\#70 Curl (1-tab)};
+    \fill[GRSlate!72!white] (13.55, 3.90) rectangle ({13.55 + 3755*0.0005571}, 4.18);
+    \node[anchor=west, font=\sffamily\fontsize{6.5}{8}\selectfont, text=GRBody] at ({13.55 + 3755*0.0005571 + 0.06}, 4.04) {3{,}755\,s};
+
+    \node[anchor=east, font=\sffamily\fontsize{6.8}{8.2}\selectfont, text=GRBody] at (13.48, 3.58) {\#71 Llama (1-tab)};
+    \fill[GRSlate!72!white] (13.55, 3.44) rectangle ({13.55 + 6626*0.0005571}, 3.72);
+    \node[anchor=east, font=\sffamily\fontsize{6.5}{8}\selectfont\bfseries, text=white] at ({13.55 + 6626*0.0005571 - 0.08}, 3.58) {6{,}626\,s};
+
+    \node[anchor=east, font=\sffamily\fontsize{6.8}{8.2}\selectfont\bfseries, text=AGBlueInk] at (13.48, 3.12) {\#72 OpenSSL SMAT};
+    \fill[AGBlue] (13.55, 2.98) rectangle ({13.55 + 3550*0.0005571}, 3.26);
+    \node[anchor=west, font=\sffamily\fontsize{6.5}{8}\selectfont\bfseries, text=AGBlueInk] at ({13.55 + 3550*0.0005571 + 0.06}, 3.12) {3{,}550\,s};
+
+    \node[anchor=east, font=\sffamily\fontsize{6.8}{8.2}\selectfont\bfseries, text=AGGreenInk] at (13.48, 2.66) {Rail-B Q50G SMAT};
+    \fill[AGGreen] (13.55, 2.52) rectangle ({13.55 + 60*0.0005571}, 2.80);
+    \node[anchor=west, font=\sffamily\fontsize{6.5}{8}\selectfont\bfseries, text=AGGreenInk] at ({13.55 + 60*0.0005571 + 0.08}, 2.66) {9.49\,s (0\,B GPU)};
+
+    % Divider inside right panel for verified artifact KPIs
+    \draw[draw=GRBorder, line width=0.45pt] (11.05, 1.98) -- (17.90, 1.98);
+    \node[anchor=north west, font=\sffamily\fontsize{6.8}{8.4}\selectfont\bfseries, text=GRSlate] at (11.05, 1.88) {Paired Receipt-Verified Invariants (All 6/6 SHA-256 Checked)};
+
+    \node[draw=GRBorder, fill=GRMist, rounded corners=1.8pt, anchor=north west, text width=2.05cm, inner sep=3.2pt, align=left, font=\sffamily\fontsize{6.4}{8.1}\selectfont] at (11.05, 1.48) {
+      {\bfseries\color{AGBlueInk}166/166} C11 vecs\\
+      {\bfseries\color{AGBlueInk}103} Lean thms\\
+      {\color{GRSlate}\#72 SMAT ($r=1.0$)}
+    };
+    \node[draw=GRBorder, fill=GRMist, rounded corners=1.8pt, anchor=north west, text width=2.05cm, inner sep=3.2pt, align=left, font=\sffamily\fontsize{6.4}{8.1}\selectfont] at (13.38, 1.48) {
+      {\bfseries\color{AGGreenInk}0} Forbidden ax.\\
+      {\bfseries\color{AGGreenInk}5/5} Palomar\\
+      {\color{GRSlate}12/12 CVE catches}
+    };
+    \node[draw=GRBorder, fill=GRMist, rounded corners=1.8pt, anchor=north west, text width=2.05cm, inner sep=3.2pt, align=left, font=\sffamily\fontsize{6.4}{8.1}\selectfont] at (15.70, 1.48) {
+      {\bfseries\color{AGGoldInk}20/20} Qwen tasks\\
+      {\bfseries\color{AGGoldInk}0.0} Over-recruit\\
+      {\color{GRSlate}50.7\,s, 997\,MiB}
+    };
+
+    \node[anchor=south west, font=\sffamily\fontsize{6.2}{7.6}\selectfont, text=GRMuted] at (11.05, 0.12) {Note: \#72 SMAT used 4.10M tokens (+26.4\% vs.\ \#70 Curl 3.24M); see Section~6.};
+  \end{tikzpicture}
+  \jdcaptiontwo{Verified-SMAT dual-plane architecture and within-workstation paired controls.}{\textbf{a}, Separation of concerns between flat, dynamic organizing ($1 \to k \to 1$ Seam-First decomposition, lock-safe \texttt{rc board} external state, and $<3$\,ms pure-Go \texttt{agy-hooks.exe} guards preserving private KV prefixes) and centralized, blind, fail-closed verification (Pure-\texttt{Init} Lean~4.37.0, $5/5$ independent Palomar kernels, ASan+UBSan parity, isolated \texttt{TempDir} CVE-reintroduction, and SHA-256 receipt linting). \textbf{b}, Measured campaign wall-clock durations and receipt-verified invariants on one identical workstation (AMD Ryzen~7~9800X3D, $0\,\text{B}$ GPU across CPU verification lanes).}
+  \label{fig:smat_arch}
+\end{figure*}
+
+\section{Introduction and Architectural Motivation}
+
+Multi-agent LLM systems confront a persistent structural tension. Rigid static multi-agent pipelines incur severe sequential coordination overhead---empirical scaling studies report $39\text{--}70\%$ degradation on coupled sequential tasks when static roles exchange verbose state~\cite{scaling2025}. Conversely, unconstrained peer-recruiting invites context-fork bloat (\emph{fork rot}), silent file-edit collisions, stale task claims, and unverified self-merges where peers certify their own outputs without independent oracle checks.
+
+Recent work on Self-Managing Agent Teams (SMAT) by Zhang et al.~\cite{zhang2026smat} introduced mutable external coordination notes, Seam-First modular decomposition, and equal-cost \texttt{Team > Union@k} collective evaluation on an open-ended software-engineering benchmark. Adapting those organizing ideas to formal verification and real-code security auditing on a single desktop workstation exposes a sharper requirement: organizing flexibility must never weaken proof soundness, trust-boundary accounting, or reproducibility.
+
+\paragraph{Connectome Synthesis Principle.}
+Verified-SMAT enforces a strict separation of planes (Fig.~\ref{fig:smat_arch}a):
+\begin{enumerate}
+  \item \textbf{Flat and dynamic on organizing:} A Stage~1 Seam Agent ($N=1$) locks module boundaries and interface contracts, fans out bounded fresh-context CPU peers ($1 \to k \le 3$ heavy workers, $\le 6$ light, $\le 24$ cumulative), and coordinates exclusively through a mutable external claim board (\texttt{rc board}) rather than append-only conversation forks, preserving byte-0 KV cache prefixes across peers.
+  \item \textbf{Centralized, blind, and fail-closed on verification:} Every peer artifact converges on a single centralized blind \texttt{@verifier} ($N=1$) executing deterministic mechanical oracles: Pure-\texttt{Init} Lean~4.37.0~\cite{demoura2021lean4} compilation ($\subseteq \{\texttt{propext}\}$, zero \texttt{Classical.choice}, zero \texttt{sorryAx}, zero \texttt{native\_decide}), $5/5$ independent Palomar kernel replay, isolated \texttt{TemporaryDirectory()} CVE-reintroduction witnesses, C11/C++20 AddressSanitizer~\cite{serebryany2012asan} + UBSan golden-vector parity, Z3~\cite{demoura2008z3} SMT laws, and anti-Goodhart Dual-TCB auditing.
+\end{enumerate}
+
+\paragraph{Receipt-Verified Contributions.}
+Every empirical number in this technical report is bound by SHA-256 to an archived JSON receipt and mechanically checked by \texttt{verify\_preprint\_receipts.py --mode publish}:
+\begin{itemize}
+  \item \textbf{Bounded Single-Workstation SMAT OS-Bus (SMAT v1--v2):} Lock-safe \texttt{rc board} CLI ($+0\,\text{B}$ Turn-0 eager MCP schema, zero mutations to user note vaults), Python$\leftrightarrow$Go lock-file parity (\texttt{<board>.json.lock}), and $<3\,\text{ms}$ pure-Go \texttt{agy-hooks.exe} guards (\texttt{handoff\_fork\_rot}, \texttt{handoff\_recruit\_cap}, \texttt{edit\_board\_claim\_conflict}).
+  \item \textbf{Health-Gated Local Calibration and Anytime-Valid Evolution:} Single-shot live local Qwen~35B/9B recruit/retire calibration (\texttt{PASS} at $0$ transport errors and $997\,\text{MiB}$ post-teardown VRAM after an earlier fail-closed \texttt{HONEST\_KILL} on an offline port), segregated cleanly from offline \texttt{smat\_elites.py} Dev replay under equal-cost \texttt{Team > Union@k} + anytime-valid \texttt{e-LOND}~\cite{elond2026}.
+  \item \textbf{Within-Workstation Paired Controls and Fail-Closed Preprint Gate:} Direct paired evaluation on one workstation contrasting single-tab \texttt{CodeCert} Tier-2 baselines (\texttt{\#70 CurlCodeCert}, \texttt{\#71 LlamaCppCodeCert}) against live \texttt{\#72 OpenSSLCodeCert} $1 \to 3 \to 1$ SMAT and $0\,\text{B}$ GPU Rail-B formal discovery (\texttt{Q50G} + \texttt{dred-egglog}~\cite{endres2026dred}), enforced by \texttt{verify\_preprint\_receipts.py} (\texttt{HN11}, \texttt{HN12}, \texttt{HN16}).
+\end{itemize}
+
+\section{Explicit Anti-Cross-Hardware Non-Comparability Boundary}
+
+\begin{jdcallout}[AGGold]{Methodological Boundary (RC4 \S6.4 / HN16): Zero Cross-Hardware Superiority Claims}
+Zhang et al.\ (HUST / MSRA / Fudan, Dec.~21, 2026, \texttt{arXiv:2612.34628})~\cite{zhang2026smat} evaluate an open-ended software-engineering run on a 128-core AMD EPYC server with \$4{,}595 API spend and 147 GPT-6.3 instances. That study motivates three organizing primitives adapted here---mutable external coordination notes, Seam-First decomposition, and \texttt{Team > Union@k} collective evaluation---but lies in a strictly non-comparable regime across four confounded axes:
+\begin{enumerate}[leftmargin=*,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Hardware Regime:} 128-core server-grade EPYC cluster vs.\ one desktop workstation (8-core/16-thread AMD Ryzen~7~9800X3D + single RTX~4070~Ti~SUPER, enforcing $0\,\text{B}$ GPU on CPU verification lanes).
+  \item \textbf{Model and Pricing Regime:} GPT-6.3 API billing vs.\ Gemini~4~Neon~xHigh / Gemini~Helium~(XHigh) interactive quota and local Qwen~35B/9B single-shot probes.
+  \item \textbf{Task and Oracle Regime:} Open-ended multi-file software engineering benchmarks vs.\ Pure-\texttt{Init} Lean~4.37.0 real-code CVE verification (\texttt{CodeCert} T2) and exact mathematical counterexample certification (\texttt{Q50G}).
+  \item \textbf{Verification Regime:} Test-suite peer merges vs.\ centralized blind $5/5$ Palomar kernel replay and isolated \texttt{TempDir} CVE-reintroduction witnesses.
+\end{enumerate}
+\textbf{Hard Prohibition:} Cross-hardware superiority claims against MSRA's 128-core EPYC / \$4{,}595 GPT-6.3 run are strictly prohibited throughout this report. We do not claim that Verified-SMAT outperforms MSRA's 128-core EPYC run, nor do we claim lower cost or higher efficiency relative to MSRA's \$4{,}595 GPT-6.3 run. Every empirical claim is anchored strictly on within-workstation paired controls and audited automatically by \texttt{verify\_preprint\_receipts.py}.
+\end{jdcallout}
+
+\section{System Architecture: Bounded SMAT v1--v2}
+
+\subsection{Mutable External Claim Board (\texttt{rc board})}
+
+Ephemeral coordination state resides strictly outside project repositories under \texttt{\%LOCALAPPDATA\%\textbackslash\allowbreak connectome\textbackslash\allowbreak team\_\allowbreak boards\textbackslash\allowbreak <board\_id>.json} (relocatable via \texttt{CONNECTOME\_\allowbreak STATE\_DIR}, capped at $256\,\text{KiB}$ per board, with zero mutations to Engram user note vaults). Python (\texttt{team\_board.py}) and pure-Go (\texttt{agy-hooks.exe}) share an identical lock-file protocol (\texttt{<board>.json.lock} created via \texttt{O\_CREAT | O\_EXCL} with a $30.0\,\text{s}$ stale-lock TTL and atomic NTFS rename retry), \texttt{SCHEMA\_\allowbreak VERSION = 1}, compare-and-swap \texttt{--expected-rev}, and deterministic conflict exit code \texttt{EXIT\_\allowbreak CONFLICT = 4}. Promoting any board \texttt{finding} or \texttt{contract} into durable research memory (\texttt{rc board graduate}) requires a verified SHA-256 receipt (\texttt{REJECT\_\allowbreak UNVERIFIED\_\allowbreak CLAIM} fail-closed).
+
+\subsection{Deterministic Pure-Go Guardrails (\texttt{agy-hooks.exe})}
+
+All runtime guardrails compile as a zero-dependency Go binary (\texttt{CGO\_ENABLED=0}, zero new \texttt{hooks.json} registrations, $+0\,\text{B}$ Turn-0 eager MCP schema) enforcing three bounded-team invariants at sub-3\,ms latency:
+\begin{itemize}
+  \item \textbf{\texttt{handoff\_fork\_rot} (\texttt{pre\_tool\_handoff.go}):} Denies forked peer recruitment whenever recruiter context exceeds \texttt{AGY\_FORK\_MAX\_BYTES} ($320{,}000\,\text{B}$, $\approx 30\text{k}$ tokens) or \texttt{AGY\_RELAY\_HINT\_BYTES} ($650{,}000\,\text{B}$, $\approx 60\text{k}$ tokens), requiring fresh-context workers with compact handoff briefs.
+  \item \textbf{\texttt{handoff\_recruit\_cap} (\texttt{pre\_tool\_handoff.go}, \texttt{permits.go}):} Caps active concurrent peers at $\le 3$ heavy / $\le 6$ total and cumulative recruits at $\le 24$ per swarm root.
+  \item \textbf{\texttt{edit\_board\_claim\_conflict} (\texttt{pre\_tool\_edit.go}):} Blocks \texttt{edit\_file} and \texttt{write\_file} calls touching any file path claimed by another live worker on \texttt{team\_boards/*.json}. Per-conversation \texttt{author\_alias} tracking (shipped in Track~V2-B) resolves self-lockout when workers post under custom aliases, while \texttt{post\_invocation.go} auto-releases leases idempotently on worker termination.
+\end{itemize}
+
+\subsection{Read-Only Telemetry Surface (\texttt{trace\_microscope.py})}
+
+Post-campaign metrics are extracted strictly read-only ($0$ writes across transcripts, configs, and board files) using exact implemented counter names: \texttt{stale\_\allowbreak claim\_\allowbreak reads}, \texttt{team\_\allowbreak sessions\_\allowbreak observed}, \texttt{working\_\allowbreak agent\_\allowbreak hours}, \texttt{on\_\allowbreak team\_\allowbreak agent\_\allowbreak hours}, \texttt{team\_\allowbreak utilization\_\allowbreak ratio}, \texttt{recruit\_\allowbreak fork\_\allowbreak vs\_\allowbreak fresh\_\allowbreak counts} (\texttt{fork}, \texttt{fresh}, \texttt{total}, \texttt{fork\_share}), \texttt{forked\_\allowbreak context\_\allowbreak bytes}, and \texttt{fork\_\allowbreak over\_\allowbreak 60k\_\allowbreak count}, paired with \texttt{agy-hooks} guard counts (\texttt{handoff\_\allowbreak fork\_\allowbreak rot}, \texttt{edit\_\allowbreak board\_\allowbreak claim\_\allowbreak conflict}, \texttt{handoff\_\allowbreak recruit\_\allowbreak cap}) and per-campaign wall-clock duration and token totals.
+
+\section{Within-Workstation Paired-Control Protocol}
+
+All experiments executed on one identical workstation profile (\texttt{win11-ryzen7-9800x3d-rtx4070tisuper}): AMD Ryzen~7~9800X3D, Windows~11 with WSL2 Ubuntu (\texttt{clang 18.1.3} ASan+UBSan), Pure-\texttt{Init} Lean~4.37.0, Python~3.15.2, and Z3~5.5.0. Every CPU organizing, Lean build, Palomar replay, and sanitizer lane enforced \texttt{CUDA\_VISIBLE\_DEVICES=-1}, \texttt{HIPPO\_TELEMETRY=0}, \texttt{CONNECTOME\_DISABLE\_LEDGER=1}, and Ollama \texttt{size\_vram == 0} ($0\,\text{B}$ GPU). Only the isolated local Qwen~35B/9B single-shot needle-test allocated the RTX~4070~Ti~SUPER ($\ge 12{,}288\,\text{MiB}$ free VRAM pre-flight; immediately torn down to $997\,\text{MiB}$ post-flight).
+
+\paragraph{Experimental Arms (6 Required Receipts + 1 Companion Receipt).}
+\begin{enumerate}
+  \item \textbf{Single-Tab Controls (\texttt{CodeCert} T2 Baselines):} \texttt{\#70 CurlCodeCert} (\texttt{curl/curl} \texttt{curl-8\_24\_0}, commit \texttt{e84766b6}, C11 ASan+UBSan, \texttt{ConstellationCore v1.1.0}~\cite{endres2026core}, 6 single-tab phased sessions) and \texttt{\#71 LlamaCppCodeCert} (\texttt{ggml-org/llama.cpp}, commit \texttt{5ceda6df}, C++20 ASan+UBSan, 7 single-tab phased sessions).
+  \item \textbf{SMAT $1 \to 3 \to 1$ Treatment (\texttt{\#72 OpenSSLCodeCert}):} Target \texttt{openssl/openssl} \texttt{openssl-4.1.1} (commit \texttt{e6d19b7e}), C11 WSL2 \texttt{clang 18.1.3} ASan+UBSan, \texttt{ConstellationCore v1.2.0}. Stage~1 Seam Agent ($N=1$) split 12 patched 2026 advisories across three disjoint namespaces (\texttt{Slot1Crypto}, \texttt{Slot2TlsX509}, \texttt{Slot3QuicBio}) on \texttt{rc board --board openssl72} (12 board notes: 4 contracts, 1 finding, 0 remaining active claims); Stage~2 ran three fresh \texttt{Gemini Helium (XHigh)} CPU peers; Stage~3 converged on a single blind \texttt{Gemini 4 Neon (XHigh)} \texttt{@verifier}.
+  \item \textbf{Rail-B $0\,\text{B}$ GPU SMAT Formal Discovery (\texttt{Q50G} + \texttt{dred-egglog}):} CPU-only $1 \to 3 \to 1$ formalization over \texttt{rc board --board railb-q50g-w38} targeting \texttt{MAT-02} (Cayley unitaries and $U=I_4$ permutation-mirage separation), \texttt{EXT-01} (4-multiset $K_4^{(3)}$-free iterated palettes and Tur\'an $5/9$ tightness), \texttt{QIT-03} (Werner tensor contraction and 1-copy boundary separation), and \texttt{dred-egglog}~\cite{endres2026dred} \texttt{PureInit437} zero-axiom congruence certificates plus Z3~5.5.0, keeping minted \texttt{CounterexampleEngine}~\cite{endres2026ce} manifests bit-exact unchanged.
+  \item \textbf{Live Single-Shot Local Qwen Calibration vs.\ Offline Dev Replay:} Live single-shot probe against local \texttt{llama-server} b12987 (\texttt{http://127.0.0.1:8081/v1}, \texttt{/health == 200 OK}) evaluating \texttt{orch-qwen4-35b} and \texttt{worker-qwen35-9b} on 20 Dev recruit/retire tasks each, segregated strictly from deterministic offline \texttt{smat\_elites.py} Dev replay (\texttt{local\_recruit\_allowed = false}, zero holdout executions).
+\end{enumerate}
+
+\section{Receipt-Verified Empirical Results}
+
+Tables~\ref{tab:paired_controls}--\ref{tab:qwen_calib} report the exact SHA-256-verified metrics across all six required receipts and one optional companion receipt. All three \texttt{CodeCert} campaigns passed $5/5$ independent Palomar Lean~4 kernels (\texttt{con-leche}, \texttt{con-ron}, \texttt{lean-kernel-challenge}, \texttt{leanchecker-paranoid}, \texttt{nanoda\_bin}) with companion \texttt{paranoid\_audit\_receipt.json} files archived verbatim in \texttt{receipts/}.
+
+\begin{table*}[t]
+\centering
+\caption{Within-Workstation Paired-Control Verification Matrix (All Runs on Identical AMD Ryzen~7~9800X3D Profile, $0\,\text{B}$ GPU CPU Lanes).}
+\label{tab:paired_controls}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.6cm} l r r c c r r @{}}
+\toprule
+\jdheadrow \textsf{\textbf{Campaign \& Topology}} & \textsf{\textbf{Receipt Slot}} & \textsf{\textbf{Audited Thms / Pins}} & \textsf{\textbf{Forbid.\ Ax.}} & \textsf{\textbf{Vectors / Oracles}} & \textsf{\textbf{Neg / CVE}} & \textsf{\textbf{Tier-1 TCB}} & \textsf{\textbf{Wall-Time / Tokens}} \\
+\midrule
+\#70 CurlCodeCert (1-tab T2) & \texttt{baseline\_curl\_codecert} & 109 & 0 & 144/144 ($r{=}1.0$) & 12/12 & 0.9558\% & 3{,}755.0\,s / 3{,}242{,}647 \\
+\#71 LlamaCppCodeCert (1-tab T2) & \texttt{baseline\_llama\_cpp\_codecert} & 89 & 0 & 144/144 ($r{=}1$) & 12/12 & 0.4343\% & 6{,}626.0\,s / 3{,}148{,}422 \\
+\jdbestrow \#72 OpenSSLCodeCert ($1{\to}3{\to}1$ SMAT) & \texttt{smat\_openssl72} & \textbf{103} & \textbf{0} & \textbf{166/166} ($r{=}1.0$) & \textbf{12/12} & 1.2202\% & \textbf{3{,}550.0\,s} / 4{,}099{,}884 \\
+Q50G Rail-B ($0\,\text{B}$ GPU SMAT) & \texttt{rail\_b\_q50g} & 22 & 0 & 75/75 exact/Z3 & 6/6 & 0.5299\% & 9.49\,s / 0 (CPU script) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Read-Only SMAT Telemetry (\texttt{trace\_microscope.py}) and Pure-Go Hook Enforcement (\texttt{agy-hooks.exe}) Across Paired Campaigns and 4-Day Rollup (520 Transcripts).}
+\label{tab:telemetry}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.1cm} >{\raggedright\arraybackslash}p{3.6cm} c c c c @{}}
+\toprule
+\jdheadrow \textsf{\textbf{Telemetry / Guard Counter}} & \textsf{\textbf{Source Subsystem}} & \textsf{\textbf{1-Tab Baseline}} & \textsf{\textbf{\#72 OpenSSL SMAT}} & \textsf{\textbf{Q50G Rail-B SMAT}} & \textsf{\textbf{4-Day Rollup (520)}} \\
+\midrule
+\texttt{stale\_claim\_reads} & \texttt{trace\_microscope.py} & 0 & 1 & 0 & 3 \\
+\texttt{team\_utilization\_ratio} & \texttt{trace\_microscope.py} & 0.6453 & 0.4143 & 1.0000 & 0.5421 \\
+\texttt{forked\_context\_bytes} & \texttt{trace\_microscope.py} & 0 & 0 & 0 & 0 \\
+\texttt{fork\_over\_60k\_count} & \texttt{trace\_microscope.py} & 0 & 0 & 0 & 0 \\
+\texttt{recruit\_fork\_vs\_fresh\_counts} & \texttt{trace\_microscope.py} & 0 fork / 0 fresh & 0 fork / 6 fresh & 0 fork / 3 fresh & 0 fork / 42 fresh \\
+\texttt{handoff\_fork\_rot} & \texttt{agy-hooks} (\texttt{pre\_tool\_handoff}) & 0 & 0 & 0 & 4 \\
+\texttt{edit\_board\_claim\_conflict} & \texttt{agy-hooks} (\texttt{pre\_tool\_edit}) & 0 & 21 & 0 & 21 \\
+\texttt{handoff\_recruit\_cap} & \texttt{agy-hooks} (\texttt{permits.go}) & 0 & 0 & 0 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{Live Single-Shot Local Qwen~35B/9B Needle-Test (\texttt{local\_qwen\_needle}) vs.\ Segregated Offline \texttt{smat\_elites} Dev Replay Calibration (\texttt{offline\_smat\_elites\_dev}).}
+\label{tab:qwen_calib}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.3cm} c c c c c l @{}}
+\toprule
+\jdheadrow \textsf{\textbf{Model / Calibration Lane}} & \textsf{\textbf{Tasks / Eval}} & \textsf{\textbf{Parse Err}} & \textsf{\textbf{Over-Recruit}} & \textsf{\textbf{Retire Comp.}} & \textsf{\textbf{Dev Lift / LCB}} & \textsf{\textbf{Gate Verdict}} \\
+\midrule
+\jdbestrow \texttt{orch-qwen4-35b} (live single-shot) & 20 & 0 & 0.0 & 1.0 & n/a & \textbf{PASS} (\texttt{local\_recruit\_enabled=true}) \\
+\jdbestrow \texttt{worker-qwen35-9b} (live single-shot) & 20 & 0 & 0.0 & 1.0 & n/a & \textbf{PASS} (\texttt{local\_recruit\_enabled=true}) \\
+\texttt{smat\_elites.py} (offline Dev replay) & 10 (3 cells) & n/a & n/a & n/a & 0.160315 (LCB 0.0151) & \texttt{DEV\_REPLAY\_ONLY} (\texttt{local\_recruit=false}) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\paragraph{Headline Paired Findings.}
+\begin{enumerate}
+  \item \textbf{Zero Soundness Compromise Under Parallel SMAT Fan-Out:} \texttt{\#72 OpenSSLCodeCert} achieved 103 audited project-owned public Lean~4.37.0 theorems (82 zero-axiom \texttt{[]}, 21 \texttt{[propext]}, 0 forbidden axioms), 166/166 live C11 ASan+UBSan golden vectors ($r=1.0$, 0 sanitizer errors), 12/12 isolated \texttt{TempDir} CVE-reintroduction catches, $5/5$ Palomar kernel replay, and $1.2202\%$ project-owned Tier-1 TCB (82/6{,}720 LOC, anti-Goodhart vendor-excluded), matching the full formal rigor of single-tab controls \texttt{\#70} and \texttt{\#71}.
+  \item \textbf{Zero Fork Rot Across 520 Workstation Transcripts:} Across the 4-day read-only rollup ($520$ transcripts, $414$ team sessions, $145.45$ working / $268.32$ on-team agent-hours), \texttt{agy-hooks.exe} enforced $4$ \texttt{handoff\_fork\_rot} blocks and $1$ \texttt{handoff\_recruit\_cap} block, keeping \texttt{forked\_context\_bytes = 0}, \texttt{fork\_over\_60k\_count = 0}, and all $42/42$ observed recruits fresh-context.
+  \item \textbf{Rapid $0\,\text{B}$ GPU Formal Discovery on Rail-B:} The \texttt{Q50G} + \texttt{dred-egglog} Rail-B SMAT run certified 22 Lean~4.37.0 theorems (13 zero-axiom, 9 \texttt{propext}-only, 0 forbidden axioms), 75/75 exact/Z3 oracle checks, and 6/6 failing negative controls in $9.49\,\text{s}$ with $0.5299\%$ Tier-1 TCB, $0$ stale claim reads, and $0\,\text{B}$ GPU allocation.
+  \item \textbf{Health-Gated Local Qwen Calibration:} Under verified \texttt{/health == 200 OK} and $0$ transport errors, both \texttt{orch-qwen4-35b} and \texttt{worker-qwen35-9b} achieved $20/20$ valid JSON parses, $0.0$ over-recruit rate, $1.0$ retire compliance, $0$ excess peers, and $0$ fork-rot violations in $50.696\,\text{s}$ wall-time ($997\,\text{MiB}$ post-teardown VRAM).
+\end{enumerate}
+
+\section{Threats to Validity, Empirical Friction, and Honest Governance}
+
+Scientific honesty requires surfacing every observed friction point, overhead trade-off, and scope boundary alongside positive results:
+
+\begin{enumerate}
+  \item \textbf{Pre-V2-B Self-Lockout During \texttt{\#72 OpenSSL\allowbreak CodeCert}:} During live Stage~2 peer fan-out, the three parallel peers triggered $21$ genuine \texttt{edit\_\allowbreak board\_\allowbreak claim\_\allowbreak conflict} blocks ($p99 = 2.63\,\text{ms}$) after posting claims under hand-labeled \texttt{--conversation-id} strings (\texttt{peer-crypto-s2}, \texttt{peer-tls-s2}, \texttt{peer-quic-s2}) prior to Track~V2-B per-conversation \texttt{author\_alias} tracking. While this confirmed sub-3\,ms Go guard responsiveness in live traffic, it also caused avoidable retry friction and directly motivated the Track~V2-B alias fix.
+  \item \textbf{Wall-Clock vs.\ Token Overhead Trade-Off:} On identical workstation hardware, \texttt{\#72 OpenSSLCodeCert} completed 166 C11 vectors and 103 Lean theorems in $3{,}550.0\,\text{s}$ ($59.2\,\text{min}$)---shorter wall-clock than both \texttt{\#70 CurlCodeCert} ($3{,}755.0\,\text{s}$, 144 vectors) and \texttt{\#71 LlamaCppCodeCert} ($6{,}626.0\,\text{s}$, 144 vectors)---yet consumed $4{,}099{,}884$ total tokens ($+26.4\%$ relative to \texttt{\#70 CurlCodeCert}'s $3{,}242{,}647$ tokens) with a lower team utilization ratio ($0.4143$ vs.\ $0.6453$ combined baseline) because coordinator/monitor contexts idled across sequential Stage~1 $\to$ Stage~2 $\to$ Stage~3 barriers.
+  \item \textbf{Local Qwen Behavioral Asymmetry and Historical Offline \texttt{HONEST\_KILL}:} On Dec.~22, 2026, an un-gated run against an offline \texttt{127.0.0.1:8081} port failed closed as \texttt{HONEST\_KILL} ($20/20$ \texttt{URLError}s), confirming the fail-closed lock blocks optimistic activation. On Dec.~23, 2026, once \texttt{/health == 200 OK} was verified ($0$ transport errors), both models cleared all safety thresholds; however, \texttt{orch-qwen4-35b} recruited cleanly on $10/10$ multi-module tasks (using \texttt{fork} strictly below $30\text{k}$ tokens and \texttt{fresh} above), whereas \texttt{worker-qwen35-9b} recruited conservatively on only $5/10$ multi-module tasks (all $\ge 64\text{k}$ tokens) and ran solo on the remaining $5/10$ lower-context tasks---showing zero over-recruiting risk alongside conservative under-recruiting at smaller parameter scale.
+  \item \textbf{Offline Replay vs.\ Live Campaign Segregation:} The companion \texttt{offline\_smat\_elites\_dev} receipt (\texttt{best\_s\_team = 0.732074}, \texttt{best\_lift = 0.160315}, \texttt{best\_anytime\_valid\_lcb = 0.0151} across 10 evaluated candidates and 3 occupied MAP-Elites cells) evaluates deterministic offline Dev strata only ($0$ holdouts, \texttt{local\_recruit\_allowed = false}) and must never be conflated with live campaign inference.
+  \item \textbf{Single-Workstation External Validity:} Paired measurements on one AMD Ryzen~7~9800X3D workstation test within-workstation coordination under $0\,\text{B}$ GPU verification constraints; they do not establish scaling laws for distributed multi-node or 128-core server clusters.
+\end{enumerate}
+
+\section{Conclusion}
+
+Verified-SMAT demonstrates that bounded dynamic peer organizing and centralized machine-checked verification compose cleanly on a single desktop workstation. By decoupling ephemeral coordination (\texttt{rc board} + sub-3\,ms pure-Go \texttt{agy-hooks.exe}) from centralized blind verification (Pure-\texttt{Init} Lean~4.37.0, $5/5$ Palomar kernels, ASan+UBSan parity, isolated \texttt{TempDir} CVE-reintroduction, and fail-closed SHA-256 receipt linting), parallel agent teams deliver shorter campaign wall-clock time on larger security-verification workloads without relaxing formal soundness guarantees or hiding coordination friction.
+
+\begin{naturemethods}
+\begin{jdreportingcard}
+  \jdreportrow{Workstation}{AMD Ryzen~7~9800X3D + RTX~4070~Ti~SUPER (\texttt{win11-ryzen7-9800x3d-rtx4070tisuper}); $0\,\text{B}$ GPU enforced on all CPU lanes (Ollama \texttt{size\_vram == 0}).}
+  \jdreportrow{Receipts}{6/6 required + 1 companion Dev-replay + 3 Palomar \texttt{paranoid\_audit\_receipt.json} files archived verbatim in \texttt{receipts/} and SHA-256-verified.}
+  \jdreportrow{Fail-Closed Gate}{\texttt{python scripts/verify\_preprint\_receipts.py verified\_smat\_preprint\_manifest.md --mode publish --json} exits \texttt{0} (0 violations, 0 pending tokens, 76 metric bindings, 60 empirical cells checked).}
+  \jdreportrow{Toolchain}{Lean~4.37.0 (\texttt{Init} only), Z3~5.5.0, WSL2 \texttt{clang 18.1.3} (ASan+UBSan), Python~3.15.2 stdlib, Go \texttt{CGO\_ENABLED=0}.}
+\end{jdreportingcard}
+
+\natavail{Reproducibility and receipt availability}{This archival package bundles the LaTeX source (\texttt{verified\_\allowbreak smat\_\allowbreak preprint.tex}), standalone style (\texttt{jdendres-report.sty}), compiled PDF (\texttt{verified\_\allowbreak smat\_\allowbreak preprint.pdf}), machine-parseable manifest (\texttt{verified\_\allowbreak smat\_\allowbreak preprint\_\allowbreak manifest.md}), stdlib fail-closed verifier (\texttt{scripts/\allowbreak verify\_\allowbreak preprint\_\allowbreak receipts.py}), all ten verbatim JSON receipts (\texttt{receipts/*.json}), and full SHA-256 checksums (\texttt{SHA256SUMS.txt}). External publication, repository tagging, and Zenodo DOI minting are strictly human-executed (\texttt{W6}/\texttt{HN12}). Report text and figures are licensed \texttt{CC-BY-4.0}; verification scripts and style code are licensed \texttt{MIT}; archived JSON receipts and checksums are dedicated \texttt{CC0-1.0}.}
+
+\natavail{AI assistance and non-affiliation disclaimer}{This technical report and its verification harnesses were prepared with AI assistance from \textbf{Gemini 4 Neon xHigh} (and \textbf{Gemini Helium (XHigh)} for Stage~1--2 \texttt{\#72 OpenSSLCodeCert} peer implementation) via Antigravity. All architectural specifications, Lean~4.37.0 proofs, Palomar kernel replays, C11/C++20 sanitizer runs, SHA-256 receipt checks, and publication gates were independently audited and executed locally by the author. This work is independent research by Jordan~D.\ Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., Microsoft Research, Kaggle, NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio. Preprints are self-published independent technical reports; any references to Gemini, Google, Microsoft, NVIDIA, or AMD products denote third-party tools or hardware used or evaluated, and all trademarks belong to their respective owners.}
+\end{naturemethods}
+
+{\footnotesize
+\begin{thebibliography}{9}
+\bibitem{zhang2026smat}
+Zhang et al.,
+``Self-Managing Agent Teams Achieve Collective Intelligence,''
+\emph{arXiv preprint arXiv:2612.34628}, Dec.\ 21, 2026.
+(Cited strictly as architectural context in a non-comparable hardware, model, and task regime.)
+
+\bibitem{scaling2025}
+``Towards a Science of Scaling Agent Systems,''
+\emph{arXiv preprint arXiv:2512.08296}, Dec.\ 2025.
+
+\bibitem{elond2026}
+``Certifying That an Agent Skill Helps,''
+\emph{arXiv preprint arXiv:2611.40028}, Nov.\ 2026.
+
+\bibitem{demoura2021lean4}
+L.~de~Moura and S.~Ullrich,
+``The Lean~4 Theorem Prover and Programming Language,''
+in \emph{Proc.\ Automated Deduction -- CADE 28}, LNCS vol.\ 12699, pp.\ 625--635, 2021.
+DOI: \texttt{10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{demoura2008z3}
+L.~de~Moura and N.~Bj{\o}rner,
+``Z3: An Efficient SMT Solver,''
+in \emph{Proc.\ TACAS 2008}, LNCS vol.\ 4963, pp.\ 337--340, 2008.
+DOI: \texttt{10.1007/978-3-540-78800-3\_24}.
+
+\bibitem{serebryany2012asan}
+K.~Serebryany, D.~Bruening, A.~Potapenko, and D.~Vyukov,
+``AddressSanitizer: A Fast Address Sanity Checker,''
+in \emph{Proc.\ USENIX ATC 2012}, pp.\ 309--318, 2012.
+
+\bibitem{endres2026core}
+J.~D.~Endres,
+``ConstellationCore (v1.1.0): Pure-Init Lean~4.37.0 Shared Proof Canon,''
+Zenodo, 2026. DOI: \texttt{10.5281/zenodo.25484247} (Concept: \texttt{10.5281/zenodo.25448872}).
+
+\bibitem{endres2026dred}
+J.~D.~Endres,
+``DRed-CC v2 (v1.2.0): Proof-Carrying Decremental Egglog \& Pure Init-Only Lean~4 Certificate Emission,''
+Zenodo, 2026. DOI: \texttt{10.5281/zenodo.25502075} (Concept: \texttt{10.5281/zenodo.25168014}).
+
+\bibitem{endres2026ce}
+J.~D.~Endres,
+``CounterexampleEngine (v1.0.0): Silicon-Accelerated Counterexample Discovery \& Pure-Init Lean~4.37.0 Disproof Certification,''
+Zenodo, 2026. DOI: \texttt{10.5281/zenodo.25492833} (Concept: \texttt{10.5281/zenodo.25492832}).
+\end{thebibliography}
+}
+
+\balance
+\end{document}

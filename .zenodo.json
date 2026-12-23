@@ -1,0 +1,61 @@
+{
+  "title": "Bounded Self-Managing Agent Teams with Centralized Machine-Checked Verification",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-23",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "access_right": "open",
+  "description": "<p>Receipt-verified independent technical report and self-contained archival reproducibility package presenting <strong>Verified-SMAT</strong>, a single-workstation multi-agent architecture combining bounded dynamic peer organizing (<code>1 -&gt; k -&gt; 1</code> Seam-First decomposition, lock-safe external claim board <code>rc board</code>, and sub-3 ms pure-Go <code>agy-hooks</code> guardrails preserving byte-0 KV prefixes) with centralized, blind, fail-closed verification (Pure-<code>Init</code> Lean 4.37.0 proofs at <code>&lt;= {propext}</code>, 5/5 independent Palomar kernel replay, isolated <code>TempDir</code> CVE-reintroduction witnesses, C11/C++20 ASan+UBSan golden-vector parity, and Z3 5.5.0 invariants).</p><p>All quantitative claims are restricted strictly to <strong>within-workstation paired controls</strong> on one identical machine (AMD Ryzen 7 9800X3D + NVIDIA GeForce RTX 4070 Ti SUPER, enforcing 0 B GPU across every CPU organizing and verification lane) and verified byte-for-byte via SHA-256 receipts (6/6 required + 1 companion offline Dev-replay calibration + 3 Palomar kernel receipts) by the bundled stdlib linter <code>scripts/verify_preprint_receipts.py --mode publish</code>. Literature references to Zhang et al. (<code>arXiv:2612.34628</code>) serve strictly as architectural context in a non-comparable hardware, model, and task regime; cross-hardware superiority claims against MSRA's 128-core EPYC / $4,595 GPT-6.3 run are strictly prohibited and mechanically rejected.</p><p><strong>Licensing:</strong> Technical report, LaTeX source, and figures are licensed <code>CC-BY-4.0</code>; verification scripts and LaTeX style code are licensed <code>MIT</code>; archived tabular JSON receipts and checksums are dedicated <code>CC0-1.0</code>.</p><p><strong>AI Assistance &amp; Non-Affiliation Disclaimer:</strong> Prepared with AI assistance from <strong>Gemini 4 Neon xHigh</strong> (and Gemini Helium (XHigh) for Stage 1–2 OpenSSLCodeCert peer implementation) via Antigravity. All architectural specifications, formal proofs, verification harnesses, and publication gates were audited and executed locally by the author. This work is independent research by Jordan D. Endres (ORCID 0009-0007-1081-324X) and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, Alphabet Inc., Microsoft Research, Kaggle, NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.</p>",
+  "keywords": [
+    "multi-agent systems",
+    "self-managing agent teams",
+    "formal verification",
+    "Lean 4",
+    "Palomar",
+    "CVE verification",
+    "reproducibility",
+    "Z3",
+    "AddressSanitizer",
+    "Verified-SMAT"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.25484247",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25502075",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25492833",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.34628",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2512.08296",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

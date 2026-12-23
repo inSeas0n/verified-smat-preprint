@@ -1,0 +1,111 @@
+{
+  "schema_version": "openssl-codecert-verify-all-v1",
+  "project": "OpenSSLCodeCert",
+  "version": "1.0.0",
+  "target": "openssl/openssl openssl-4.1.1",
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "upstream_tag": "openssl-4.1.1",
+    "upstream_commit": "e6d19b7ea82019f3b12f1dc6c291e4d7bda36e39",
+    "upstream_pinned_files_count": 18,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "1.2.0",
+    "constellation_core_sha256": "73ce6f76c2aa3388f3e88e86c69326afa222774b70e73c58a69a6f279854d42d",
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "audited_public_theorems": 103,
+    "zero_axiom_theorems": 82,
+    "propext_only_theorems": 21,
+    "forbidden_axiom_count": 0,
+    "per_module_axioms": {
+      "OpenSSLCodeCert.Proofs.Slot1Crypto": {
+        "zero_axiom": 3,
+        "propext": 2,
+        "total": 5
+      },
+      "OpenSSLCodeCert.Proofs.Slot2TlsX509": {
+        "zero_axiom": 4,
+        "propext": 8,
+        "total": 12
+      },
+      "OpenSSLCodeCert.Proofs.Slot3QuicBio": {
+        "zero_axiom": 4,
+        "propext": 2,
+        "total": 6
+      },
+      "OpenSSLCodeCert.Proofs.Compositional": {
+        "zero_axiom": 4,
+        "propext": 4,
+        "total": 8
+      },
+      "OpenSSLCodeCert.BugInjection.Historical": {
+        "zero_axiom": 66,
+        "propext": 5,
+        "total": 71
+      },
+      "OpenSSLCodeCert.BugInjection.All": {
+        "zero_axiom": 1,
+        "propext": 0,
+        "total": 1
+      }
+    },
+    "challenge_ok": true,
+    "challenge_examples": 28,
+    "challenge_pins": 34,
+    "challenge_pins_zero_axiom": 25,
+    "challenge_pins_propext": 9,
+    "comparator_ok": true,
+    "palomar_kernels_passed": 5,
+    "golden_vectors_replay_ok": true,
+    "golden_vectors_sha256": "3b25e6e34b69f4ec7b0f64041294aa5215d930377003bad0abb5ab6aa19b758b",
+    "golden_vectors_total": 166,
+    "neg_controls_ok": true,
+    "neg_controls_total": 12,
+    "neg_controls_rejected": 12
+  },
+  "c11_and_exports": {
+    "c11_parity_ok": true,
+    "c11_total_vectors": 166,
+    "c11_matched_vectors": 166,
+    "c11_pearson_r": 1.0,
+    "c11_asan_ubsan_errors": 0,
+    "zero_day_embargo_triggered": false,
+    "cve_reintro_ok": true,
+    "cve_reintro_passed_cases": 12,
+    "cve_reintro_live_repo_unchanged": true,
+    "live_audit_ok": true,
+    "exports_ok": true,
+    "hf_export_rows": 12,
+    "harbor_seeds": 4,
+    "hf_harbor_overlap": 0
+  },
+  "dual_tcb": {
+    "ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_loc": 82,
+    "tier2_loc": 512,
+    "proofs_loc": 1240,
+    "safe_host_loc": 4886,
+    "project_owned_total_loc": 6720,
+    "tier1_pct_project_owned": 1.2202,
+    "vendored_canon_loc": 2625,
+    "five_strata_total_loc": 9345,
+    "tier1_pct_five_strata": 0.8775,
+    "self_test_ok": true,
+    "self_test_passed": 8,
+    "self_test_total": 8
+  },
+  "text_hygiene": {
+    "ok": true,
+    "bom_count": 0,
+    "crlf_count": 0,
+    "host_path_leak_count": 0,
+    "forbidden_label_count": 0
+  },
+  "sha256sums_verified_when_present": true,
+  "failures": []
+}

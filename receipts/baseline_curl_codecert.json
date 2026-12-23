@@ -1,0 +1,120 @@
+{
+  "schema_version": "curl-codecert-verify-all-v1",
+  "project": "CurlCodeCert",
+  "version": "1.0.0",
+  "target": "curl/curl curl-8_24_0",
+  "ok": true,
+  "verdict": "PASS_ALL_VERIFIED",
+  "pins": {
+    "upstream_tag": "curl-8_24_0",
+    "upstream_commit": "e84766b621302deca6061aa5687a24e73bfaabbe",
+    "upstream_pinned_files_count": 18,
+    "upstream_pin_ok": true,
+    "constellation_core_version": "1.1.0",
+    "constellation_core_sha256": "b0d56d27bb430b7f0c67a993888b2a38a86057e965a201764f13cbce04540623",
+    "constellation_core_pin_ok": true
+  },
+  "lean": {
+    "lake_build_ok": true,
+    "verify_axioms_ok": true,
+    "audited_public_theorems": 109,
+    "zero_axiom_theorems": 103,
+    "propext_only_theorems": 6,
+    "forbidden_axiom_count": 0,
+    "per_module_axioms": {
+      "CurlCodeCert.Proofs.Memory": {
+        "zero_axiom": 14,
+        "propext": 0,
+        "total": 14
+      },
+      "CurlCodeCert.Proofs.Auth": {
+        "zero_axiom": 12,
+        "propext": 0,
+        "total": 12
+      },
+      "CurlCodeCert.Proofs.CookieHsts": {
+        "zero_axiom": 9,
+        "propext": 0,
+        "total": 9
+      },
+      "CurlCodeCert.Proofs.Tls": {
+        "zero_axiom": 10,
+        "propext": 2,
+        "total": 12
+      },
+      "CurlCodeCert.Proofs.Imap": {
+        "zero_axiom": 5,
+        "propext": 1,
+        "total": 6
+      },
+      "CurlCodeCert.Proofs.Compositional": {
+        "zero_axiom": 5,
+        "propext": 2,
+        "total": 7
+      },
+      "CurlCodeCert.BugInjection.Historical": {
+        "zero_axiom": 47,
+        "propext": 1,
+        "total": 48
+      },
+      "CurlCodeCert.BugInjection.All": {
+        "zero_axiom": 1,
+        "propext": 0,
+        "total": 1
+      }
+    },
+    "challenge_ok": true,
+    "challenge_examples": 28,
+    "challenge_pins": 36,
+    "challenge_pins_zero_axiom": 33,
+    "challenge_pins_propext": 3,
+    "comparator_ok": true,
+    "palomar_kernels_passed": 5,
+    "golden_vectors_replay_ok": true,
+    "golden_vectors_sha256": "83238c3742c8614bcd18d1f29b13a52a3266880631f706090d84ad52020cc111",
+    "golden_vectors_total": 144,
+    "neg_controls_ok": true,
+    "neg_controls_total": 12,
+    "neg_controls_rejected": 12
+  },
+  "c11_and_exports": {
+    "c11_parity_ok": true,
+    "c11_total_vectors": 144,
+    "c11_matched_vectors": 144,
+    "c11_pearson_r": 1.0,
+    "c11_asan_ubsan_errors": 0,
+    "zero_day_embargo_triggered": false,
+    "cve_reintro_ok": true,
+    "cve_reintro_passed_cases": 12,
+    "cve_reintro_live_repo_unchanged": true,
+    "exports_ok": true,
+    "hf_export_rows": 12,
+    "harbor_seeds": 4,
+    "hf_harbor_overlap": 0
+  },
+  "dual_tcb": {
+    "ok": true,
+    "anti_goodhart_vendor_excluded": true,
+    "tier1_loc": 67,
+    "tier2_loc": 288,
+    "proofs_loc": 2133,
+    "safe_host_loc": 4522,
+    "project_owned_total_loc": 7010,
+    "tier1_pct_project_owned": 0.9558,
+    "vendored_canon_loc": 2036,
+    "five_strata_total_loc": 9046,
+    "tier1_pct_five_strata": 0.7407,
+    "self_test_ok": true,
+    "self_test_passed": 6,
+    "self_test_total": 6
+  },
+  "text_hygiene": {
+    "ok": true,
+    "bom_count": 0,
+    "crlf_count": 0,
+    "host_path_leak_count": 0,
+    "forbidden_label_count": 0
+  },
+  "sha256sums_verified_when_present": true,
+  "failures": []
+}

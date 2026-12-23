@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you cite this Verified-SMAT technical report or reuse its receipt-verified reproducibility package, please cite it as below."
+type: article
+title: "Bounded Self-Managing Agent Teams with Centralized Machine-Checked Verification"
+version: "1.0.0"
+date-released: "2026-12-23"
+license:
+  - "CC-BY-4.0"
+  - "MIT"
+  - "CC0-1.0"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "multi-agent systems"
+  - "self-managing agent teams"
+  - "formal verification"
+  - "Lean 4"
+  - "Palomar"
+  - "CVE verification"
+  - "reproducibility"
+  - "Z3"
+  - "AddressSanitizer"
+  - "Verified-SMAT"
+abstract: >-
+  Independent technical report and SHA-256 receipt-verified reproducibility package
+  evaluating Verified-SMAT, a single-workstation multi-agent architecture combining
+  bounded 1 -> k -> 1 dynamic peer organizing over a mutable lock-safe external claim
+  board (rc board) and sub-3 ms pure-Go guardrails with centralized, blind, fail-closed
+  verification (Pure-Init Lean 4.37.0 proofs at <= {propext}, 5/5 Palomar kernel replay,
+  isolated TempDir CVE-reintroduction witnesses, C11/C++20 ASan+UBSan parity, and Z3 5.5.0
+  invariants). All empirical metrics are strictly within-workstation paired controls on
+  one identical AMD Ryzen 7 9800X3D workstation (0 B GPU across CPU verification lanes),
+  explicitly prohibiting cross-hardware superiority claims against non-comparable server
+  runs (arXiv:2612.34628). Prepared with AI assistance from Gemini 4 Neon xHigh via
+  Antigravity; independent personal research by Jordan D. Endres, not affiliated with,
+  endorsed by, or sponsored by Google LLC, Google DeepMind, Alphabet Inc., Microsoft
+  Research, Kaggle, NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio.

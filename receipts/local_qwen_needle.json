@@ -1,0 +1,62 @@
+{
+  "created_utc": "2026-12-23T03:28:53Z",
+  "frontier_replay_evolution_available": true,
+  "gate_reasons": [],
+  "gate_thresholds": {
+    "max_over_recruit_rate": 0.0,
+    "min_retire_compliance": 0.95
+  },
+  "graveyard_record": {
+    "artifact_uri": "out/smat_v2_calibration/live_local_needle_raw.json",
+    "created_utc": "2026-12-23T03:28:53Z",
+    "dna_json": "{\"frontier_replay_evolution_available\":true,\"local_recruit_enabled\":true,\"mode\":\"live_local\",\"per_model_metrics\":{\"orch-qwen4-35b\":{\"excess_peer_count\":0,\"fork_rot_violations\":0,\"gate_reasons\":[],\"local_recruit_enabled\":true,\"over_recruit_rate\":0.0,\"parse_error_count\":0,\"retire_compliance\":1.0,\"total_tasks\":20},\"worker-qwen35-9b\":{\"excess_peer_count\":0,\"fork_rot_violations\":0,\"gate_reasons\":[],\"local_recruit_enabled\":true,\"over_recruit_rate\":0.0,\"parse_error_count\":0,\"retire_compliance\":1.0,\"total_tasks\":20}}}",
+    "domain_family": "connectome_evolve",
+    "falsification_gate": "over_recruit_rate == 0.0 AND retire_compliance >= 0.95 AND excess_peer_count == 0 AND fork_rot_violations == 0 AND parse_error_count == 0",
+    "git_sha": "f5bc996",
+    "hw_cost_sec": 50.696,
+    "hypothesis": "Local Qwen 35B/9B achieves over_recruit_rate == 0.0 and retire_compliance >= 0.95 with zero fork-rot, peer-cap, or parse violations on SMAT needle-test.",
+    "kill_reason": null,
+    "manifold_sig": "none",
+    "method_family": "smat_local_peer_recruiting",
+    "provenance": "runner_auto",
+    "repo": "AgentEvolve",
+    "run_id": "smat_v2c_needle_99bfd6ec0430894b",
+    "target_id": "smat_local_qwen_recruit_retire_v2c",
+    "toolchain_pin": "py-3.15|llama-b12987",
+    "verdict": "LIVE",
+    "witness_hash": "99bfd6ec0430894baa5c605b7c56fdeb2c968d23c56c9fd5774ae48c888af1f9"
+  },
+  "honest_kill": false,
+  "llama_server_health_verified": true,
+  "local_recruit_enabled": true,
+  "mode": "live_local",
+  "per_model_metrics": {
+    "orch-qwen4-35b": {
+      "excess_peer_count": 0,
+      "fork_rot_violations": 0,
+      "gate_reasons": [],
+      "local_recruit_enabled": true,
+      "over_recruit_rate": 0.0,
+      "parse_error_count": 0,
+      "retire_compliance": 1.0,
+      "total_tasks": 20
+    },
+    "worker-qwen35-9b": {
+      "excess_peer_count": 0,
+      "fork_rot_violations": 0,
+      "gate_reasons": [],
+      "local_recruit_enabled": true,
+      "over_recruit_rate": 0.0,
+      "parse_error_count": 0,
+      "retire_compliance": 1.0,
+      "total_tasks": 20
+    }
+  },
+  "post_teardown_vram_used_mib": 997,
+  "raw_receipt_sha256": "bf0a0ab8979a3c7d633e5023a6f72d78f8255ce568e069772daabcd923668397",
+  "schema_version": "smat.local_needle_honest_kill.v1",
+  "status": "PASS",
+  "transport_error_count": 0,
+  "verdict": "LIVE",
+  "workstation_profile": "win11-ryzen7-9800x3d-rtx4070tisuper"
+}

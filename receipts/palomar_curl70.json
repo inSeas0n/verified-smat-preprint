@@ -1,0 +1,25 @@
+{
+  "schema_version": "curl-paranoid-audit-receipt-v1",
+  "repo": "curl-codecert",
+  "version": "1.0.0",
+  "ok": true,
+  "repo_verified": true,
+  "lean_check_level": "KERNEL_PARANOID",
+  "lean_lexical_clean": true,
+  "palomar_ready": true,
+  "ux_clean": true,
+  "doi_synced": true,
+  "paranoid_theorems_checked": 36,
+  "kernels_passed": [
+    "con-leche",
+    "con-ron",
+    "lean-kernel-challenge",
+    "leanchecker-paranoid",
+    "nanoda_bin"
+  ],
+  "kernels_skipped": [
+    "lean4lean:incompatible_olean_header_v4.37.0"
+  ],
+  "violations": [],
+  "site_violations": []
+}

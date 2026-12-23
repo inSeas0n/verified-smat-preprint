@@ -1,0 +1,33 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "ScholarlyArticle",
+  "name": "Bounded Self-Managing Agent Teams with Centralized Machine-Checked Verification",
+  "version": "1.0.0",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "license": [
+    "https://spdx.org/licenses/CC-BY-4.0",
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0"
+  ],
+  "url": "https://jordanendres.com",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "@id": "https://orcid.org/0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "multi-agent systems",
+    "self-managing agent teams",
+    "formal verification",
+    "Lean 4",
+    "Palomar",
+    "reproducibility",
+    "Verified-SMAT"
+  ],
+  "description": "Receipt-verified independent technical report and archival reproducibility package for Verified-SMAT (bounded 1 -> k -> 1 dynamic peer organizing with centralized blind Pure-Init Lean 4.37.0, 5/5 Palomar, and ASan+UBSan verification). Prepared with AI assistance from Gemini 4 Neon xHigh; independent research by Jordan D. Endres, not affiliated with Google LLC, Google DeepMind, Alphabet Inc., Microsoft Research, Kaggle, NVIDIA Corporation, AMD, or Springer Nature / Nature Portfolio."
+}
